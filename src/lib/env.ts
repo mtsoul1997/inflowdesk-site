@@ -23,7 +23,10 @@ export const env = createEnv({
     // @polsia:slot env_vars_server start
     // Modules append additional server-side env vars here at install time.
     // @polsia:contrib email start
-    POLSIA_EMAIL_PROXY_URL: z.string().url(),
+    POLSIA_EMAIL_PROXY_URL: z.string().url().optional(),
+    // Resend email (used whenever both are set; see src/lib/email/send.ts).
+    RESEND_API_KEY: z.string().optional(),
+    EMAIL_FROM: z.string().optional(),
     POLSIA_COMPANY_EMAIL: z.string().optional(),
     // @polsia:contrib email end
     TWILIO_AUTH_TOKEN: z.string().min(1).optional(),
@@ -64,6 +67,8 @@ export const env = createEnv({
     // Modules append runtime-env entries here at install time.
     // @polsia:contrib email start
     POLSIA_EMAIL_PROXY_URL: process.env.POLSIA_EMAIL_PROXY_URL,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    EMAIL_FROM: process.env.EMAIL_FROM,
     POLSIA_COMPANY_EMAIL: process.env.POLSIA_COMPANY_EMAIL,
     // @polsia:contrib email end
     TWILIO_AUTH_TOKEN: process.env.TWILIO_AUTH_TOKEN,

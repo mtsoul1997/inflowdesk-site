@@ -1,0 +1,22 @@
+# Netlify build settings for Inflow Desk (moved off Polsia, Nov 2026).
+# Netlify detects Next.js and runs it with its own adapter. `npm install` runs
+# `postinstall` -> `prisma generate`. Tables are created in Neon at setup, not here.
+#
+# Set in Netlify > Environment variables (never here):
+#   DATABASE_URL            Neon pooled connection string (secret)
+#   NEXT_PUBLIC_APP_URL     exact site address, https://, no trailing slash
+#   BETTER_AUTH_URL         same as NEXT_PUBLIC_APP_URL
+#   BETTER_AUTH_SECRET      long random string (secret)
+#   BETTER_AUTH_TRUSTED_ORIGINS  extra exact origins, comma-separated (optional)
+#   POLSIA_OWNER_EMAIL      the owner's email; that verified account becomes admin
+#   RESEND_API_KEY          (secret)
+#   EMAIL_FROM              e.g. "Inflow Desk <onboarding@resend.dev>"
+#   TWILIO_AUTH_TOKEN       Twilio auth token (secret) - inbound SMS signature check
+#   TWILIO_WEBHOOK_URL      the exact public webhook URL Twilio calls
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
