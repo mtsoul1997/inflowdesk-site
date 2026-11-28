@@ -1,0 +1,48 @@
+// @polsia:user-owned — private demo and sales-interest submissions.
+model Inquiry {
+  id        String   @id @default(cuid())
+  kind      String
+  name      String
+  shopName  String?
+  phone     String?
+  smsConsent Boolean?
+  email     String
+  trade     String?
+  bestTime  String?
+  cityArea  String?
+  teamSize  String?
+  interest  String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([kind, createdAt])
+}
+
+// @polsia:user-owned — inbound SMS threads and messages for private owner review.
+model SmsInquiry {
+  id                 String       @id @default(cuid())
+  phone              String
+  startedAt          DateTime     @default(now())
+  lastMessageAt      DateTime     @default(now())
+  lastNotificationAt DateTime?
+  messages           SmsMessage[]
+
+  @@index([phone, startedAt])
+}
+
+model SmsMessage {
+  id               String     @id @default(cuid())
+  inquiryId        String
+  inquiry          SmsInquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  phone            String
+  body             String
+  mediaUrls        String[]   @default([])
+  messageSid       String?    @unique
+  receivedAt       DateTime   @default(now())
+  isControlKeyword Boolean    @default(false)
+  processed        Boolean    @default(true)
+  responseText     String?
+
+  @@index([phone, receivedAt])
+  @@index([inquiryId, receivedAt])
+}

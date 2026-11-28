@@ -1,0 +1,6 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inflow Desk pipe-flow mark">
+  <title>Inflow Desk</title>
+  <rect width="32" height="32" rx="7" fill="#14293A"/>
+  <path d="M5 9h7a5 5 0 0 1 5 5v3a5 5 0 0 0 5 5h4" stroke="#F8F4EB" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m22 18 4 4-4 4" stroke="#D47A4B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
