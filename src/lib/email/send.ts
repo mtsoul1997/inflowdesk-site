@@ -29,13 +29,49 @@ export interface SendEmailResult {
  * instead of re-deriving it and drifting.
  */
 export function proxyBaseUrl(): string {
+  if (!env.POLSIA_EMAIL_PROXY_URL) throw new Error('POLSIA_EMAIL_PROXY_URL is not set');
   return env.POLSIA_EMAIL_PROXY_URL.replace(/\/+$/, '').replace(/\/send$/, '');
+}
+
+/** Send through Resend (https://resend.com) when RESEND_API_KEY and EMAIL_FROM are set. */
+async function sendViaResend(
+  input: SendEmailInput,
+  signal: AbortSignal,
+): Promise<SendEmailResult> {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    signal,
+    headers: {
+      authorization: `Bearer ${env.RESEND_API_KEY}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: env.EMAIL_FROM,
+      to: [input.to],
+      subject: input.subject,
+      html: input.html,
+      ...(input.text ? { text: input.text } : {}),
+    }),
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    console.error(`[inflowdesk-email] FAILED: Resend returned ${res.status} ${detail.slice(0, 300)}`);
+    throw new Error(`resend send failed: ${res.status}`);
+  }
+  const json = (await res.json().catch(() => ({}))) as { id?: string };
+  return { id: json.id ?? 'resend' };
 }
 
 export async function sendEmail(
   input: SendEmailInput,
   options?: { signal?: AbortSignal },
 ): Promise<SendEmailResult> {
+  if (env.RESEND_API_KEY && env.EMAIL_FROM) {
+    const signal = options?.signal
+      ? AbortSignal.any([options.signal, AbortSignal.timeout(15_000)])
+      : AbortSignal.timeout(15_000);
+    return sendViaResend(input, signal);
+  }
   const url = `${proxyBaseUrl()}/send`;
   const body =
     input.text ??
