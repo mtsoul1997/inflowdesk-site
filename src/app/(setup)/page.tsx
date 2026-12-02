@@ -9,6 +9,10 @@ import { RoiCalculator } from '@/components/custom/roi-calculator';
 import { Button } from '@/components/ui/button';
 import { publicMetadata } from '@/lib/public-metadata';
 
+// Hidden until Inflow Desk handles missed calls (missed-call text-back). The
+// calculator estimates revenue lost to missed calls, which texts alone don't recover.
+const SHOW_MISSED_CALL_CALCULATOR = false;
+
 export const metadata = publicMetadata({
   title: '24/7 Text Answering for HVAC and Plumbing Shops',
   description:
@@ -141,9 +145,11 @@ export default function HomePage() {
           </fieldset>
         </section>
 
-        <div className="section-shell">
-          <RoiCalculator />
-        </div>
+        {SHOW_MISSED_CALL_CALCULATOR && (
+          <div className="section-shell">
+            <RoiCalculator />
+          </div>
+        )}
 
         <section aria-labelledby="examples-title" className="examples-section">
           <div className="section-shell examples-section__inner">
