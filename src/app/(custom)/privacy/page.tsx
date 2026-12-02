@@ -4,7 +4,7 @@ import { publicMetadata } from '@/lib/public-metadata';
 export const metadata = publicMetadata({
   title: 'Privacy Policy',
   description:
-    'Privacy information for AI call intake for HVAC and plumbing shops in the Atlanta metro, including website inquiries, private storage, and email notifications.',
+    'Privacy information for AI text answering for HVAC and plumbing shops in the Atlanta metro, including website inquiries, private storage, and email notifications.',
   path: '/privacy',
 });
 

@@ -6,7 +6,7 @@ import { publicMetadata } from '@/lib/public-metadata';
 export const metadata = publicMetadata({
   title: 'Book an Inflow Desk Demo',
   description:
-    'Request a demo of AI call intake for HVAC and plumbing shops in the Atlanta metro. Share your shop details and the best time to reach you.',
+    'Request a demo of AI text answering for HVAC and plumbing shops in the Atlanta metro. Share your shop details and the best time to reach you.',
   path: '/book-demo',
 });
 

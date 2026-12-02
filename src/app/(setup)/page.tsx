@@ -10,9 +10,9 @@ import { Button } from '@/components/ui/button';
 import { publicMetadata } from '@/lib/public-metadata';
 
 export const metadata = publicMetadata({
-  title: 'AI Call Intake for HVAC and Plumbing Shops',
+  title: '24/7 Text Answering for HVAC and Plumbing Shops',
   description:
-    'AI call intake for HVAC and plumbing shops in the Atlanta metro. Inflow Desk answers inquiries 24/7, asks follow-up questions, sorts urgent and routine work, and sends owners a clear summary.',
+    '24/7 AI text answering for HVAC and plumbing shops in the Atlanta metro. Inflow Desk answers customer texts 24/7, asks follow-up questions, sorts urgent and routine work, and sends owners a clear summary.',
   path: '/',
 });
 

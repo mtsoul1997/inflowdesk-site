@@ -6,9 +6,9 @@ import { publicMetadata } from '@/lib/public-metadata';
 import { FaqJsonLd } from '@/modules/faq-page/faq-jsonld';
 
 export const metadata = publicMetadata({
-  title: 'FAQ about AI Call Intake',
+  title: 'FAQ about AI Text Answering',
   description:
-    'Answers about AI call intake for HVAC and plumbing shops in the Atlanta metro, including urgent requests, phone lines, and what information is kept.',
+    'Answers about AI text answering for HVAC and plumbing shops in the Atlanta metro, including urgent requests, phone lines, and what information is kept.',
   path: '/faq',
 });
 
