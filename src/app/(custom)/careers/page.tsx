@@ -5,7 +5,7 @@ import { publicMetadata } from '@/lib/public-metadata';
 export const metadata = publicMetadata({
   title: 'Careers and Sales Interest',
   description:
-    'Learn about AI call intake for HVAC and plumbing shops in the Atlanta metro, and send interest as a trade-school graduate or independent 1099 sales representative.',
+    'Learn about AI text answering for HVAC and plumbing shops in the Atlanta metro, and send interest as a trade-school graduate or independent 1099 sales representative.',
   path: '/careers',
 });
 

@@ -4,7 +4,7 @@ import { publicMetadata } from '@/lib/public-metadata';
 export const metadata = publicMetadata({
   title: 'Terms & Conditions',
   description:
-    'Terms for AI call intake for HVAC and plumbing shops in the Atlanta metro, including the scripted demo and inquiry form submissions.',
+    'Terms for AI text answering for HVAC and plumbing shops in the Atlanta metro, including the scripted demo and inquiry form submissions.',
   path: '/terms',
 });
 

@@ -18,7 +18,7 @@ export const brandVisual = {
     background: '#14293A',
     foreground: '#F8F4EB',
     /** Second line under the site name; '' hides it. */
-    tagline: 'AI call intake for Atlanta HVAC + plumbing shops',
+    tagline: 'AI text answering for Atlanta HVAC + plumbing shops',
     /** Optional https PNG/JPEG background photo; '' keeps the plain-color card. */
     image: '',
   },

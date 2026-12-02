@@ -91,7 +91,7 @@ export async function GET() {
               lineHeight: 1.02,
             }}
           >
-            AI call intake for the jobs that cannot wait.
+            AI text answering for the jobs that cannot wait.
           </div>
           <div style={{ color: '#CFD9D9', fontSize: 23, lineHeight: 1.35 }}>
             24/7 customer intake. Clear job summaries. The owner decides the next step.

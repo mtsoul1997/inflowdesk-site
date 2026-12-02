@@ -7,7 +7,7 @@ import { publicMetadata } from '@/lib/public-metadata';
 export const metadata = publicMetadata({
   title: 'Simulated Intake Examples',
   description:
-    'Try simulated AI call intake for HVAC and plumbing shops in the Atlanta metro. Replay no-heat, AC tune-up, and after-hours burst-pipe examples with sample job tickets.',
+    'Try simulated AI text answering for HVAC and plumbing shops in the Atlanta metro. Replay no-heat, AC tune-up, and after-hours burst-pipe examples with sample job tickets.',
   path: '/demo',
 });
 

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ServiceAreaPageProps): Promis
   if (!isServiceAreaSlug(slug)) {
     return publicMetadata({
       title: 'Atlanta Metro Service Area',
-      description: 'After-hours HVAC and plumbing call intake for shops in the Atlanta metro.',
+      description: 'After-hours HVAC and plumbing text answering for shops in the Atlanta metro.',
       path: `/areas/${slug}`,
     });
   }
