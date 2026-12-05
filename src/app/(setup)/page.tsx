@@ -2,6 +2,7 @@
 import { ClipboardList, MessageSquareText, SlidersHorizontal } from 'lucide-react';
 import Link from 'next/link';
 import { HeroFlowDiagram } from '@/components/custom/hero-flow-diagram';
+import { HomeJsonLd } from '@/components/custom/home-jsonld';
 import { MotionKitProvider } from '@/components/custom/motion-kit/motion-kit-provider';
 import { Reveal } from '@/components/custom/motion-kit/reveal';
 import { PublicFooter, PublicHeader } from '@/components/custom/public-site';
@@ -44,6 +45,7 @@ const steps = [
 export default function HomePage() {
   return (
     <MotionKitProvider>
+      <HomeJsonLd />
       <PublicHeader />
       <main>
         <section aria-labelledby="home-title" className="home-hero">
