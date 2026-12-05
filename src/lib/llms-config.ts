@@ -28,13 +28,27 @@ import type { LlmsConfig } from '@/lib/llms';
 
 export const llmsConfig: LlmsConfig = {
   intro:
-    'Inflow Desk provides 24/7 AI-powered customer intake for owner-operated HVAC and plumbing shops in the Atlanta metro.',
+    'Inflow Desk LLC provides 24/7 AI text answering for owner-operated HVAC and plumbing shops in the Atlanta metro, including East Point, College Park, Hapeville, Atlanta, and nearby areas. It replies to customer texts, asks the right questions, separates emergencies from routine jobs, and sends the owner a clear job summary.',
   pageDescriptions: {
     '/': 'How Inflow Desk helps Atlanta-area HVAC and plumbing shops answer inquiries and prepare clear job summaries.',
-    '/demo': 'Scripted examples for no-heat emergency intake and a routine HVAC tune-up. The demo is not connected to a live service.',
+    '/demo':
+      'Scripted examples for no-heat emergency intake and a routine HVAC tune-up. The demo is not connected to a live service.',
     '/book-demo': 'Request a demo conversation for an owner-operated HVAC or plumbing shop.',
-    '/careers': 'Express interest as a trade-school graduate or independent 1099 sales representative.',
+    '/careers':
+      'Express interest as a trade-school graduate or independent 1099 sales representative.',
     '/privacy': 'How details submitted through this website are stored and used.',
     '/terms': 'Terms for this website, inquiry forms, and the simulated intake demo.',
+    '/sample-summary':
+      'Fictional text-intake summaries for HVAC and plumbing shops in the Atlanta metro, with urgent and routine requests.',
+    '/areas/east-point':
+      'AI text answering for HVAC and plumbing shops in East Point, Atlanta metro, with after-hours requests gathered for owner review.',
+    '/areas/college-park':
+      'AI text answering for HVAC and plumbing shops in College Park, Atlanta metro, with after-hours requests gathered for owner review.',
+    '/areas/hapeville':
+      'AI text answering for HVAC and plumbing shops in Hapeville, Atlanta metro, with after-hours requests gathered for owner review.',
+    '/areas/atlanta':
+      'AI text answering for HVAC and plumbing shops in Atlanta, with after-hours requests gathered for owner review.',
+    '/faq':
+      'Answers about AI text answering for Atlanta metro HVAC and plumbing shops, urgent requests, and how information is handled.',
   },
 };
